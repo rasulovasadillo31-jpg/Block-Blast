@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#eaf3ff">
+  <title>Block Blast - Puzzle Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="game">
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">✦</div>
+        <span>BLOCK BLAST</span>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="soundBtn" aria-label="Toggle sound">🔊</button>
+        <button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙</button>
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="stat-card best-card">
+        <span class="stat-label">BEST SCORE</span>
+        <div class="stat-value" id="bestScore">0</div>
+        <span class="stat-icon">🏆</span>
+      </div>
+
+      <div class="stat-card score-card">
+        <span class="stat-label">SCORE</span>
+        <div class="stat-value" id="score">0</div>
+        <span class="stat-icon">⭐</span>
+      </div>
+    </section>
+
+    <div class="game-message" id="gameMessage">
+      <span>✦</span> Drag blocks to the board
+    </div>
+
+    <section class="board-wrapper">
+      <div class="board" id="board" aria-label="8 by 8 game board"></div>
+      <div class="combo-label" id="comboLabel">AWESOME!</div>
+    </section>
+
+    <section class="bottom-section">
+      <div class="pieces-heading">
+        <span>CHOOSE YOUR BLOCKS</span>
+        <span class="pieces-hint">3 BLOCKS</span>
+      </div>
+
+      <div class="pieces-container" id="piecesContainer"></div>
+
+      <div class="bottom-actions">
+        <button class="action-btn" id="restartBtn">
+          <span>↻</span> RESTART
+        </button>
+        <div class="mini-info">CLEAR ROWS & COLUMNS</div>
+      </div>
+    </section>
+
+    <footer>
+      <span>BLOCK BLAST</span>
+      <span>PUZZLE YOUR WAY TO VICTORY</span>
+    </footer>
+
+  </main>
+
+  <!-- GAME OVER -->
+  <div class="modal-overlay" id="gameOverModal">
+    <div class="modal">
+      <div class="modal-emoji">🏆</div>
+      <h1>GAME OVER</h1>
+      <p>No more available moves!</p>
+
+      <div class="final-score">
+        <span>YOUR SCORE</span>
+        <strong id="finalScore">0</strong>
+      </div>
+
+      <div class="modal-best">
+        BEST SCORE: <span id="finalBest">0</span>
+      </div>
+
+      <button class="primary-btn" id="playAgainBtn">
+        PLAY AGAIN <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal settings-modal">
+      <button class="modal-close" id="closeSettings">✕</button>
+      <div class="modal-emoji">⚙️</div>
+      <h1>SETTINGS</h1>
+
+      <div class="setting-row">
+        <span>Sound Effects</span>
+        <button class="toggle-btn active" id="settingSound">ON</button>
+      </div>
+
+      <div class="setting-row">
+        <span>Game Animation</span>
+        <button class="toggle-btn active" id="settingAnimation">ON</button>
+      </div>
+
+      <button class="primary-btn" id="closeSettingsBtn">DONE</button>
+    </div>
+  </div>
+
+  <!-- Drag preview -->
+  <div id="dragGhost" class="drag-ghost"></div>
+
+  <script src="index.js"></script>
+</body>
+</html>
